@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RutaAccesible: consulta reportes comunitarios y organiza recorridos peatonales con información de accesibilidad.">
+  <title>RutaAccesible | Movilidad sin barreras</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#" data-view="explore" aria-label="RutaAccesible, inicio">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>RUTA<span>ACCESIBLE</span></span>
+      </a>
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-view="explore"><span aria-hidden="true">⌖</span> Explorar mapa</button>
+        <button class="nav-link" data-view="routes"><span aria-hidden="true">⌁</span> Mis rutas</button>
+        <button class="nav-link" data-view="new-report"><span aria-hidden="true">＋</span> Nuevo reporte</button>
+        <button class="nav-link" data-view="my-reports"><span aria-hidden="true">▤</span> Mis reportes</button>
+        <button class="nav-link" data-view="profile"><span aria-hidden="true">♙</span> Mi perfil</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-user"><span class="avatar">AR</span><span><b>Alex Ríos</b><small>Miembro de RutaAccesible</small></span></div>
+        <p>Tu ciudad, con menos barreras.</p>
+      </div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">R</span> RUTAACCESIBLE</div>
+        <div class="location-label"><span class="live-dot"></span> BARRIO ALAMEDA</div>
+        <div class="top-actions">
+          <button class="icon-button text-size-button" id="fontDecrease" aria-label="Disminuir tamaño del texto" title="Disminuir texto">A−</button>
+          <button class="icon-button text-size-button" id="fontIncrease" aria-label="Aumentar tamaño del texto" title="Aumentar texto">A+</button>
+          <button class="icon-button" id="contrastToggle" aria-label="Activar o desactivar alto contraste" title="Alto contraste">◐</button>
+          <button class="icon-button" id="helpButton" aria-label="Abrir guía de uso" title="Ayuda">?</button>
+          <button class="avatar avatar-button" id="accountButton" aria-label="Abrir cuenta de demostración">AR</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-explore" aria-labelledby="exploreTitle">
+        <div class="page-heading">
+          <div><p class="eyebrow">MAPA COLABORATIVO</p><h1 id="exploreTitle">Cerca de ti</h1><p class="subheading">Explora rutas y barreras reportadas por tu comunidad.</p></div>
+          <button class="primary-button" data-view="new-report">＋ Crear reporte</button>
+        </div>
+        <div class="search-row">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="¿A dónde quieres ir?" aria-label="Buscar ubicación o tipo de obstáculo"></label>
+          <button class="secondary-button" id="filterButton">☷ Filtros <span class="filter-count" id="filterCount">0</span></button>
+          <button class="secondary-button" id="viewToggle" aria-pressed="false">☷ Ver como lista</button>
+          <div class="filter-popover hidden" id="filterPopover">
+            <b>Filtrar reportes</b>
+            <label><input type="checkbox" value="Rampa bloqueada" class="type-filter"> Rampa bloqueada</label>
+            <label><input type="checkbox" value="Vehículo bloqueando rampa" class="type-filter"> Vehículo bloqueando rampa</label>
+            <label><input type="checkbox" value="Vereda deteriorada" class="type-filter"> Vereda deteriorada</label>
+            <label><input type="checkbox" value="Cruce de riesgo" class="type-filter"> Cruce de riesgo</label>
+            <label><input type="checkbox" value="Piso irregular" class="type-filter"> Piso irregular</label>
+            <button class="text-button" id="clearFilters">Limpiar filtros</button>
+          </div>
+        </div>
+        <div class="explore-grid">
+          <div class="map-card">
+            <div class="map-toolbar"><span><i class="live-dot"></i> Mapa de reportes</span><button class="map-tool" id="recenterButton">◎ Recentar</button></div>
+            <div class="map-canvas" id="mapCanvas" role="img" aria-label="Mapa esquemático del Barrio Alameda con marcadores de obstáculos reportados">
+              <div class="park"><span>Parque Alameda</span></div>
+              <div class="road road-h road-h1"></div><div class="road road-h road-h2"></div>
+              <div class="road road-v road-v1"></div><div class="road road-v road-v2"></div>
+              <span class="street street-a">Av. del Parque</span><span class="street street-b">Calle Unión</span><span class="street street-c">Pasaje Los Olivos</span>
+              <div class="map-marker marker-green" style="left:18%;top:25%" data-report="1" tabindex="0" role="button" aria-label="Ver reporte de rampa de acceso"><span>♿</span></div>
+              <div class="map-marker marker-red" style="left:76%;top:20%" data-report="2" tabindex="0" role="button" aria-label="Ver reporte de cruce de riesgo"><span>!</span></div>
+              <div class="map-marker marker-orange" style="left:48%;top:67%" data-report="3" tabindex="0" role="button" aria-label="Ver reporte de vereda deteriorada"><span>▲</span></div>
+              <div class="map-marker marker-orange" style="left:22%;top:80%" data-report="4" tabindex="0" role="button" aria-label="Ver reporte de piso irregular"><span>▦</span></div>
+              <div class="you-marker" title="Ubicación referencial"><span></span></div>
+              <div class="map-legend"><span><i class="legend-dot green"></i> Accesible</span><span><i class="legend-dot orange"></i> Precaución</span><span><i class="legend-dot red"></i> Riesgo</span></div>
+              <div class="map-scale">100 m</div>
+            </div>
+            <p class="map-note">Mapa demostrativo con ubicaciones referenciales; no representa navegación GPS en tiempo real.</p>
+          </div>
+          <aside class="reports-panel">
+            <div class="panel-heading"><div><h2>Reportes cercanos</h2><p id="resultsCount">4 reportes visibles</p></div><select id="sortReports" aria-label="Ordenar reportes"><option value="recent">Más recientes</option><option value="confirmed">Más confirmados</option></select></div>
+            <div class="report-list" id="reportList" aria-live="polite"></div>
+            <button class="outline-button full-button" id="showAllReports">Ver todos los reportes</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-new-report" aria-labelledby="newReportTitle">
+        <div class="page-heading"><div><p class="eyebrow">APORTE COMUNITARIO</p><h1 id="newReportTitle">Nuevo reporte</h1><p class="subheading">Cuéntanos qué barrera encontraste. Tu aporte ayuda a toda la comunidad.</p></div></div>
+        <div class="form-layout">
+          <form class="surface report-form" id="reportForm">
+            <div class="form-field"><label for="reportType">Categoría del obstáculo</label><select id="reportType" required><option value="">Selecciona una categoría</option><option>Rampa bloqueada</option><option>Vehículo bloqueando rampa</option><option>Vereda deteriorada</option><option>Cruce de riesgo</option><option>Piso irregular</option><option>Otro obstáculo</option></select></div>
+            <div class="form-field"><label for="reportLocation">Ubicación</label><input id="reportLocation" required placeholder="Ej. Calle Unión 210"></div>
+            <div class="form-field"><label for="reportDescription">Descripción del riesgo</label><textarea id="reportDescription" required minlength="12" rows="4" placeholder="Describe qué sucede y cómo afecta el paso peatonal..."></textarea><small>Incluye detalles que ayuden a otras personas a identificar el obstáculo.</small></div>
+            <div class="form-field"><label for="reportPhoto">Adjuntar foto (opcional en esta demostración)</label><input id="reportPhoto" type="file" accept="image/*"><small>La foto se previsualiza localmente. El envío y almacenamiento permanente requieren backend.</small><img id="photoPreview" class="photo-preview hidden" alt="Vista previa de la fotografía seleccionada"></div>
+            <div class="location-confirm"><span>◎</span><div><b>Ubicación registrada manualmente</b><small>En esta versión de demostración no se obtiene la ubicación GPS.</small></div></div>
+            <button class="primary-button full-button" type="submit">Enviar reporte</button>
+            <p class="form-message" id="reportMessage" role="status"></p>
+          </form>
+          <div class="surface preview-card"><div class="preview-map"><span class="preview-pin">!</span><span class="preview-label">Ubicación del reporte</span></div><h3>Antes de publicar</h3><ul><li>Describe el obstáculo de forma clara.</li><li>Evita incluir datos personales de terceros.</li><li>Verifica que la ubicación sea correcta.</li></ul></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-my-reports" aria-labelledby="myReportsTitle">
+        <div class="page-heading"><div><p class="eyebrow">TU CONTRIBUCIÓN</p><h1 id="myReportsTitle">Mis reportes</h1><p class="subheading">Consulta el estado de los obstáculos que has compartido.</p></div><button class="primary-button" data-view="new-report">＋ Nuevo reporte</button></div>
+        <div class="tabs" role="group" aria-label="Filtrar mis reportes"><button class="tab active" data-status="Todos">Todos</button><button class="tab" data-status="Activo">Activos</button><button class="tab" data-status="Resuelto">Resueltos</button></div>
+        <div class="my-report-grid" id="myReportGrid"></div>
+      </section>
+
+      <section class="view" id="view-routes" aria-labelledby="routesTitle">
+        <div class="page-heading"><div><p class="eyebrow">PLANIFICACIÓN</p><h1 id="routesTitle">Mis rutas</h1><p class="subheading">Organiza un recorrido teniendo en cuenta los reportes de accesibilidad.</p></div></div>
+        <div class="route-layout">
+          <form class="surface route-form" id="routeForm">
+            <h2>Planifica tu recorrido</h2>
+            <div class="form-field"><label for="origin">Punto de partida</label><input id="origin" required placeholder="Ej. Parque Alameda"></div>
+            <div class="form-field"><label for="destination">Destino</label><input id="destination" required placeholder="Ej. Universidad"></div>
+            <div class="form-field"><label for="mobility">Perfil de movilidad</label><select id="mobility"><option>Silla de ruedas</option><option>Bastón</option><option>Coche de bebé</option><option>Sin preferencia</option></select><small>Se propone inicialmente el perfil guardado en Mi perfil.</small></div>
+            <button class="primary-button full-button" type="submit">Buscar alternativas</button>
+          </form>
+          <div class="surface route-results" id="routeResults"><div class="empty-state"><span>⌁</span><h3>Tu recorrido comienza aquí</h3><p>Ingresa un origen y destino para mostrar alternativas demostrativas.</p></div></div>
+        </div>
+        <div class="surface saved-routes"><h2>Rutas guardadas</h2><div id="savedRoutes"><p class="muted">Todavía no tienes rutas guardadas.</p></div></div>
+      </section>
+
+      <section class="view" id="view-profile" aria-labelledby="profileTitle">
+        <div class="page-heading"><div><p class="eyebrow">BARRIO ALAMEDA</p><h1 id="profileTitle">Mi perfil</h1><p class="subheading">Así te ve la comunidad.</p></div></div>
+        <div class="profile-layout">
+          <form class="surface profile-form" id="profileForm">
+            <div class="profile-person"><span class="avatar avatar-large">AR</span><div><b id="profileNamePreview">Alex Ríos</b><small>Miembro de RutaAccesible</small></div></div>
+            <div class="form-field"><label for="profileName">Nombre visible</label><input id="profileName" value="Alex Ríos"></div>
+            <div class="form-field"><label for="profileEmail">Correo de la cuenta</label><input id="profileEmail" type="email" value="alex.rios@ejemplo.com"></div>
+            <div class="form-field"><label for="profileMobility">Perfil de movilidad</label><select id="profileMobility"><option>Silla de ruedas</option><option>Bastón</option><option>Coche de bebé</option><option>Sin preferencia</option></select></div>
+            <label class="check-row"><input type="checkbox" id="proximityAlerts" checked> Recibir avisos demostrativos de proximidad</label>
+            <div class="form-field"><label for="fontPreference">Tamaño de texto</label><select id="fontPreference"><option value="100">Normal</option><option value="112">Grande</option><option value="125">Muy grande</option></select></div>
+            <button class="primary-button full-button" type="submit">Guardar cambios</button><p class="form-message" id="profileMessage" role="status"></p>
+          </form>
+          <aside class="surface impact-card"><p class="eyebrow">TU IMPACTO</p><h2>Una ciudad con menos barreras</h2><div class="stats"><div><b id="statReports">2</b><span>Reportes</span></div><div><b id="statConfirmations">8</b><span>Confirmaciones</span></div><div><b id="statResolved">1</b><span>Resueltos</span></div></div><div class="success-strip">✓ Tu participación ayuda a mantener la información comunitaria.</div></aside>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 RutaAccesible</span><span>Información comunitaria para una movilidad más inclusiva.</span></footer>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="active" data-view="explore"><span>⌖</span>Mapa</button><button data-view="routes"><span>⌁</span>Rutas</button><button data-view="new-report"><span>＋</span>Reportar</button><button data-view="my-reports"><span>▤</span>Reportes</button><button data-view="profile"><span>♙</span>Perfil</button>
+  </nav>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Cerrar detalle">×</button></form>
+    <div id="detailContent"></div>
+  </dialog>
+  <dialog id="accountDialog" class="detail-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Cerrar cuenta">×</button></form>
+    <p class="eyebrow">CUENTA DE DEMOSTRACIÓN</p><h2>Acceder a RutaAccesible</h2>
+    <form id="accountForm" class="account-form">
+      <div class="form-field"><label for="accountEmail">Correo electrónico</label><input id="accountEmail" type="email" required placeholder="nombre@correo.com"></div>
+      <div class="form-field"><label for="accountPassword">Contraseña</label><input id="accountPassword" type="password" minlength="8" required placeholder="Mínimo 8 caracteres"></div>
+      <button class="primary-button full-button" type="submit">Iniciar sesión de prueba</button>
+      <button class="outline-button full-button" type="button" id="registerButton">Crear cuenta de prueba</button>
+      <button class="text-button full-button" type="button" id="recoverButton">Olvidé mi contraseña</button>
+      <p class="form-message" id="accountMessage" role="status"></p>
+      <small class="muted">La cuenta se simula en este navegador. No se envían correos ni se autentica con un servidor.</small>
+    </form>
+  </dialog>
+  <dialog id="helpDialog" class="detail-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Cerrar guía">×</button></form>
+    <p class="eyebrow">GUÍA RÁPIDA</p><h2>¿Cómo usar RutaAccesible?</h2>
+    <ol><li>Explora el mapa y revisa los reportes cercanos.</li><li>Abre un reporte para consultar su ubicación, descripción y confirmaciones.</li><li>Utiliza «Nuevo reporte» para compartir una barrera.</li><li>En «Mis rutas» ingresa origen y destino para comparar alternativas demostrativas.</li><li>Desde tu perfil puedes ajustar tus preferencias de movilidad y accesibilidad.</li></ol>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+</body>
+</html>
