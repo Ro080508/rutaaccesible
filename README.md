@@ -30,7 +30,7 @@ rutaaccesible/
 2. Abre `index.html` (o `pages/index.html`) en el navegador, o usa la extensión *Live Server* de VS Code.
 
 ## Funcionalidades
-- Mapa esquemático con marcadores, vista de lista y filtros persistentes.
+- Mapa esquemático con zoom, desplazamiento, marcadores, vista de lista (ordenada por cercanía) y filtros persistentes.
 - Detalle de reportes, confirmación de vigencia, marcado como resuelto y denuncia.
 - Creación de reportes con validación; historial en «Mis reportes» y eliminación de reportes propios.
 - Planificación y comparación de rutas, con guardado de rutas.

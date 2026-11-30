@@ -28,7 +28,7 @@
         <button class="nav-link" data-view="profile"><span aria-hidden="true">♙</span> Mi perfil</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="mini-user"><span class="avatar">AR</span><span><b>Alex Ríos</b><small>Miembro de RutaAccesible</small></span></div>
+        <div class="mini-user"><span class="avatar">AR</span><span><b id="sideName">Alex Ríos</b><small>Miembro de RutaAccesible</small></span></div>
         <p>Tu ciudad, con menos barreras.</p>
       </div>
     </aside>
@@ -57,34 +57,43 @@
           <button class="secondary-button" id="viewToggle" aria-pressed="false">☷ Ver como lista</button>
           <div class="filter-popover hidden" id="filterPopover">
             <b>Filtrar reportes</b>
-            <label><input type="checkbox" value="Rampa bloqueada" class="type-filter"> Rampa bloqueada</label>
-            <label><input type="checkbox" value="Vehículo bloqueando rampa" class="type-filter"> Vehículo bloqueando rampa</label>
-            <label><input type="checkbox" value="Vereda deteriorada" class="type-filter"> Vereda deteriorada</label>
-            <label><input type="checkbox" value="Cruce de riesgo" class="type-filter"> Cruce de riesgo</label>
-            <label><input type="checkbox" value="Piso irregular" class="type-filter"> Piso irregular</label>
+            <label><input type="checkbox" value="Rampa bloqueada" class="type-filter"> <span class="cat-icon" aria-hidden="true">♿</span> Rampa bloqueada</label>
+            <label><input type="checkbox" value="Vehículo bloqueando rampa" class="type-filter"> <span class="cat-icon" aria-hidden="true">⊘</span> Vehículo bloqueando rampa</label>
+            <label><input type="checkbox" value="Vereda deteriorada" class="type-filter"> <span class="cat-icon" aria-hidden="true">▲</span> Vereda deteriorada</label>
+            <label><input type="checkbox" value="Cruce de riesgo" class="type-filter"> <span class="cat-icon" aria-hidden="true">!</span> Cruce de riesgo</label>
+            <label><input type="checkbox" value="Piso irregular" class="type-filter"> <span class="cat-icon" aria-hidden="true">▦</span> Piso irregular</label>
             <button class="text-button" id="clearFilters">Limpiar filtros</button>
           </div>
         </div>
         <div class="explore-grid">
           <div class="map-card">
-            <div class="map-toolbar"><span><i class="live-dot"></i> Mapa de reportes</span><button class="map-tool" id="recenterButton">◎ Recentar</button></div>
-            <div class="map-canvas" id="mapCanvas" role="img" aria-label="Mapa esquemático del Barrio Alameda con marcadores de obstáculos reportados">
-              <div class="park"><span>Parque Alameda</span></div>
-              <div class="road road-h road-h1"></div><div class="road road-h road-h2"></div>
-              <div class="road road-v road-v1"></div><div class="road road-v road-v2"></div>
-              <span class="street street-a">Av. del Parque</span><span class="street street-b">Calle Unión</span><span class="street street-c">Pasaje Los Olivos</span>
-              <div class="map-marker marker-green" style="left:18%;top:25%" data-report="1" tabindex="0" role="button" aria-label="Ver reporte de rampa de acceso"><span>♿</span></div>
-              <div class="map-marker marker-red" style="left:76%;top:20%" data-report="2" tabindex="0" role="button" aria-label="Ver reporte de cruce de riesgo"><span>!</span></div>
-              <div class="map-marker marker-orange" style="left:48%;top:67%" data-report="3" tabindex="0" role="button" aria-label="Ver reporte de vereda deteriorada"><span>▲</span></div>
-              <div class="map-marker marker-orange" style="left:22%;top:80%" data-report="4" tabindex="0" role="button" aria-label="Ver reporte de piso irregular"><span>▦</span></div>
-              <div class="you-marker" title="Ubicación referencial"><span></span></div>
-              <div class="map-legend"><span><i class="legend-dot green"></i> Accesible</span><span><i class="legend-dot orange"></i> Precaución</span><span><i class="legend-dot red"></i> Riesgo</span></div>
-              <div class="map-scale">100 m</div>
+            <div class="map-toolbar"><span><i class="live-dot"></i> Mapa de reportes</span>
+              <div class="map-tools">
+                <button class="map-tool" id="zoomOut" aria-label="Alejar mapa">−</button>
+                <button class="map-tool" id="zoomIn" aria-label="Acercar mapa">＋</button>
+                <button class="map-tool" id="recenterButton">◎ Recentar</button>
+                <button class="map-tool" id="simulateButton" aria-label="Simular recorrido para probar los avisos de proximidad">▶ Simular recorrido</button>
+                <button class="map-tool" id="resetSimButton" aria-label="Reiniciar recorrido simulado">↺ Reiniciar</button>
+              </div>
             </div>
-            <p class="map-note">Mapa demostrativo con ubicaciones referenciales; no representa navegación GPS en tiempo real.</p>
+            <div class="map-canvas" id="mapCanvas" tabindex="0" role="application" aria-label="Mapa esquemático interactivo del Barrio Alameda. Arrastra para desplazarte, usa las flechas para moverte y los botones más y menos para el zoom.">
+              <div class="map-world" id="mapWorld">
+                <div class="park"><span>Parque Alameda</span></div>
+                <div class="road road-h road-h1"></div><div class="road road-h road-h2"></div>
+                <div class="road road-v road-v1"></div><div class="road road-v road-v2"></div>
+                <span class="street street-a">Av. del Parque</span><span class="street street-b">Calle Unión</span><span class="street street-c">Pasaje Los Olivos</span>
+                <div id="markerLayer"></div>
+                <div class="you-marker" id="youMarker" title="Tu ubicación (referencial)" role="img" aria-label="Tu ubicación referencial"><span></span></div>
+              </div>
+              <div class="map-legend"><span><i class="legend-dot green"></i> Accesible</span><span><i class="legend-dot orange"></i> Precaución</span><span><i class="legend-dot red"></i> Riesgo</span></div>
+              <div class="map-scale"><i id="scaleBar" style="width:60px"></i><b id="scaleLabel">100 m</b></div>
+            </div>
+            <div class="proximity-alert hidden" id="proximityAlert" role="alert"></div>
+            <div class="nearby-notice hidden" id="nearbyNotice" role="status"></div>
+            <p class="map-note">Mapa demostrativo con ubicaciones referenciales; no representa navegación GPS en tiempo real. Arrastra para desplazarte y usa los botones ＋ / − para el zoom.</p>
           </div>
           <aside class="reports-panel">
-            <div class="panel-heading"><div><h2>Reportes cercanos</h2><p id="resultsCount">4 reportes visibles</p></div><select id="sortReports" aria-label="Ordenar reportes"><option value="recent">Más recientes</option><option value="confirmed">Más confirmados</option></select></div>
+            <div class="panel-heading"><div><h2>Reportes cercanos</h2><p id="resultsCount">4 reportes visibles</p></div><select id="sortReports" aria-label="Ordenar reportes"><option value="near">Más cercanos</option><option value="recent">Más recientes</option><option value="confirmed">Más confirmados</option></select></div>
             <div class="report-list" id="reportList" aria-live="polite"></div>
             <button class="outline-button full-button" id="showAllReports">Ver todos los reportes</button>
           </aside>
@@ -96,6 +105,7 @@
         <div class="form-layout">
           <form class="surface report-form" id="reportForm">
             <div class="form-field"><label for="reportType">Categoría del obstáculo</label><select id="reportType" required><option value="">Selecciona una categoría</option><option>Rampa bloqueada</option><option>Vehículo bloqueando rampa</option><option>Vereda deteriorada</option><option>Cruce de riesgo</option><option>Piso irregular</option><option>Otro obstáculo</option></select></div>
+            <div class="form-field hidden" id="vehicleFields"><label class="check-row"><input type="checkbox" id="reportTemporary" checked> Bloqueo temporal (el vehículo se retirará)</label><label for="clearTime">Tiempo estimado de despeje</label><select id="clearTime"><option value="15">Unos 15 minutos</option><option value="30">Unos 30 minutos</option><option value="60">Alrededor de 1 hora</option><option value="120">Más de 1 hora</option></select><small>Se avisará a los usuarios cercanos del bloqueo y de su despeje estimado.</small></div>
             <div class="form-field"><label for="reportLocation">Ubicación</label><input id="reportLocation" required placeholder="Ej. Calle Unión 210"></div>
             <div class="form-field"><label for="reportDescription">Descripción del riesgo</label><textarea id="reportDescription" required minlength="12" rows="4" placeholder="Describe qué sucede y cómo afecta el paso peatonal..."></textarea><small>Incluye detalles que ayuden a otras personas a identificar el obstáculo.</small></div>
             <div class="form-field"><label for="reportPhoto">Adjuntar foto (opcional en esta demostración)</label><input id="reportPhoto" type="file" accept="image/*"><small>La foto se previsualiza localmente. El envío y almacenamiento permanente requieren backend.</small><img id="photoPreview" class="photo-preview hidden" alt="Vista previa de la fotografía seleccionada"></div>
@@ -109,7 +119,8 @@
 
       <section class="view" id="view-my-reports" aria-labelledby="myReportsTitle">
         <div class="page-heading"><div><p class="eyebrow">TU CONTRIBUCIÓN</p><h1 id="myReportsTitle">Mis reportes</h1><p class="subheading">Consulta el estado de los obstáculos que has compartido.</p></div><button class="primary-button" data-view="new-report">＋ Nuevo reporte</button></div>
-        <div class="tabs" role="group" aria-label="Filtrar mis reportes"><button class="tab active" data-status="Todos">Todos</button><button class="tab" data-status="Activo">Activos</button><button class="tab" data-status="Resuelto">Resueltos</button></div>
+        <div class="my-filters"><div class="tabs" role="group" aria-label="Filtrar mis reportes por estado"><button class="tab active" data-status="Todos">Todos</button><button class="tab" data-status="Activo">Activos</button><button class="tab" data-status="Resuelto">Resueltos</button></div>
+        <label for="myTypeFilter">Tipo de obstáculo <select id="myTypeFilter"><option value="">Todos los tipos</option><option>Rampa bloqueada</option><option>Vehículo bloqueando rampa</option><option>Vereda deteriorada</option><option>Cruce de riesgo</option><option>Piso irregular</option><option>Otro obstáculo</option></select></label></div>
         <div class="my-report-grid" id="myReportGrid"></div>
       </section>
 
@@ -118,12 +129,12 @@
         <div class="route-layout">
           <form class="surface route-form" id="routeForm">
             <h2>Planifica tu recorrido</h2>
-            <div class="form-field"><label for="origin">Punto de partida</label><input id="origin" required placeholder="Ej. Parque Alameda"></div>
+            <div class="form-field"><label for="origin">Punto de partida</label><div class="input-row"><input id="origin" required placeholder="Ej. Parque Alameda"><button type="button" class="small-action" id="useLocation">◎ Ubicación actual</button></div></div>
             <div class="form-field"><label for="destination">Destino</label><input id="destination" required placeholder="Ej. Universidad"></div>
-            <div class="form-field"><label for="mobility">Perfil de movilidad</label><select id="mobility"><option>Silla de ruedas</option><option>Bastón</option><option>Coche de bebé</option><option>Sin preferencia</option></select><small>Se propone inicialmente el perfil guardado en Mi perfil.</small></div>
+            <div class="form-field"><label for="mobility">Perfil de movilidad</label><select id="mobility"><option>Silla de ruedas</option><option>Bastón</option><option>Coche de bebé</option><option>Sin preferencia</option></select><small id="mobilityHint">Se propone inicialmente el perfil guardado en Mi perfil. Cambiarlo aquí solo afecta este cálculo.</small></div>
             <button class="primary-button full-button" type="submit">Buscar alternativas</button>
           </form>
-          <div class="surface route-results" id="routeResults"><div class="empty-state"><span>⌁</span><h3>Tu recorrido comienza aquí</h3><p>Ingresa un origen y destino para mostrar alternativas demostrativas.</p></div></div>
+          <div class="surface route-results" id="routeResults" aria-live="polite"><div class="empty-state"><span>⌁</span><h3>Tu recorrido comienza aquí</h3><p>Ingresa un origen (o usa tu ubicación actual) y un destino para calcular alternativas que evitan obstáculos activos.</p></div></div>
         </div>
         <div class="surface saved-routes"><h2>Rutas guardadas</h2><div id="savedRoutes"><p class="muted">Todavía no tienes rutas guardadas.</p></div></div>
       </section>
@@ -135,7 +146,12 @@
             <div class="profile-person"><span class="avatar avatar-large">AR</span><div><b id="profileNamePreview">Alex Ríos</b><small>Miembro de RutaAccesible</small></div></div>
             <div class="form-field"><label for="profileName">Nombre visible</label><input id="profileName" value="Alex Ríos"></div>
             <div class="form-field"><label for="profileEmail">Correo de la cuenta</label><input id="profileEmail" type="email" value="alex.rios@ejemplo.com"></div>
-            <div class="form-field"><label for="profileMobility">Perfil de movilidad</label><select id="profileMobility"><option>Silla de ruedas</option><option>Bastón</option><option>Coche de bebé</option><option>Sin preferencia</option></select></div>
+            <fieldset class="mobility-set" id="profileMobility"><legend>Perfil de movilidad (puedes elegir más de una condición)</legend>
+              <label class="check-row"><input type="checkbox" name="mobility" value="Silla de ruedas"> Silla de ruedas</label>
+              <label class="check-row"><input type="checkbox" name="mobility" value="Bastón"> Bastón</label>
+              <label class="check-row"><input type="checkbox" name="mobility" value="Coche de bebé"> Coche de bebé</label>
+              <label class="check-row"><input type="checkbox" name="mobility" value="Sin preferencia"> Sin preferencia</label>
+            </fieldset>
             <label class="check-row"><input type="checkbox" id="proximityAlerts" checked> Recibir avisos demostrativos de proximidad</label>
             <div class="form-field"><label for="fontPreference">Tamaño de texto</label><select id="fontPreference"><option value="100">Normal</option><option value="112">Grande</option><option value="125">Muy grande</option></select></div>
             <button class="primary-button full-button" type="submit">Guardar cambios</button><p class="form-message" id="profileMessage" role="status"></p>
@@ -159,14 +175,24 @@
   <dialog id="accountDialog" class="detail-dialog">
     <form method="dialog"><button class="dialog-close" aria-label="Cerrar cuenta">×</button></form>
     <p class="eyebrow">CUENTA DE DEMOSTRACIÓN</p><h2>Acceder a RutaAccesible</h2>
-    <form id="accountForm" class="account-form">
-      <div class="form-field"><label for="accountEmail">Correo electrónico</label><input id="accountEmail" type="email" required placeholder="nombre@correo.com"></div>
-      <div class="form-field"><label for="accountPassword">Contraseña</label><input id="accountPassword" type="password" minlength="8" required placeholder="Mínimo 8 caracteres"></div>
+    <div class="session-info hidden" id="sessionInfo" role="status"></div>
+    <form id="accountForm" class="account-form" novalidate>
+      <div class="form-field"><label for="accountEmail">Correo electrónico</label><input id="accountEmail" type="email" required placeholder="nombre@correo.com" autocomplete="email"></div>
+      <div class="form-field"><label for="accountPassword">Contraseña</label><input id="accountPassword" type="password" minlength="8" required placeholder="Mínimo 8 caracteres" autocomplete="current-password"></div>
       <button class="primary-button full-button" type="submit">Iniciar sesión de prueba</button>
       <button class="outline-button full-button" type="button" id="registerButton">Crear cuenta de prueba</button>
       <button class="text-button full-button" type="button" id="recoverButton">Olvidé mi contraseña</button>
+      <button class="outline-button full-button hidden" type="button" id="logoutButton">Cerrar sesión</button>
       <p class="form-message" id="accountMessage" role="status"></p>
-      <small class="muted">La cuenta se simula en este navegador. No se envían correos ni se autentica con un servidor.</small>
+      <p class="demo-hint">Cuenta precargada para probar: <b>alex.rios@ejemplo.com</b> · contraseña <b>Demo2026</b>. La cuenta se simula en este navegador: no se envían correos ni se autentica con un servidor.</p>
+    </form>
+    <form id="resetForm" class="reset-form hidden" novalidate>
+      <h3>Definir nueva contraseña</h3>
+      <p class="muted" id="resetInfo"></p>
+      <div class="form-field"><label for="newPassword">Nueva contraseña</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres, con letras y números"></div>
+      <div class="form-field"><label for="confirmPassword">Confirmar contraseña</label><input id="confirmPassword" type="password" autocomplete="new-password"></div>
+      <button class="primary-button full-button" type="submit">Guardar nueva contraseña</button>
+      <p class="form-message" id="resetMessage" role="status"></p>
     </form>
   </dialog>
   <dialog id="helpDialog" class="detail-dialog">

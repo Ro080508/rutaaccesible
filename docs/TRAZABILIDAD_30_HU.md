@@ -34,7 +34,7 @@ Las historias seleccionadas son: HU-01, HU-02, HU-03, HU-04, HU-06, HU-07, HU-08
 | HU-25 | Alerta de proximidad a un obstáculo reportado | Preferencia de avisos en perfil y avisos informativos en planificación | Parcial; falta GPS y notificación push |
 | HU-26 | Alerta de cruce de riesgo cercano | Categoría de cruce de riesgo y preferencia de avisos | Parcial; falta geolocalización y notificación push |
 | HU-31 | Planificación de ruta accesible entre dos puntos | Formulario de origen/destino y alternativas de ejemplo | Parcial; no calcula rutas reales |
-| HU-32 | Recálculo automático ante un nuevo obstáculo | No hay seguimiento de navegación activa en esta versión | Pendiente de servicio cartográfico y backend |
+| HU-32 | Recálculo automático ante un nuevo obstáculo | Ruta activa + «Simular nuevo reporte en el tramo restante»: detecta el obstáculo y ofrece una alternativa aceptable o rechazable | Simulado localmente; falta seguimiento GPS real |
 | HU-33 | Comparación de rutas alternativas | Presentación de dos alternativas demostrativas | Parcial; distancias y tiempos son datos ficticios |
 | HU-35 | Indicación de tramos sin información suficiente | Aviso que aclara que ausencia de reportes no garantiza accesibilidad | Implementado como advertencia |
 | HU-36 | Selección de perfil de ruta según movilidad | La planificación utiliza el perfil guardado en Mi perfil | Parcial; falta motor de rutas accesibles |
@@ -47,3 +47,25 @@ Las historias seleccionadas son: HU-01, HU-02, HU-03, HU-04, HU-06, HU-07, HU-08
 La versión entregada es un prototipo front-end construido con HTML, CSS y JavaScript. El almacenamiento se realiza en `localStorage` del navegador y no equivale a una base de datos compartida. El mapa, las distancias y los tiempos de rutas son demostrativos. Para completar los criterios que requieren servicios externos se necesita desarrollar e integrar backend, autenticación, base de datos, geolocalización, cartografía/ruteo y notificaciones.
 
 No se debe afirmar que las 30 HU están completamente implementadas en producción. La matriz diferencia las funciones visibles que ya se pueden probar de aquellas que necesitan integración técnica.
+
+## Cambios de la versión 3 (tras las pruebas de aceptación)
+| Prueba | Corrección en el prototipo |
+|---|---|
+| PA-01 | Validación de correo (formato) y contraseña (mínimo 8); confirmación de registro; rechaza correos repetidos |
+| PA-02 | Perfil de movilidad con selección múltiple, guardado y editable |
+| PA-03 | Inicio de sesión contra cuentas locales (cuenta demo: alex.rios@ejemplo.com / Demo2026); la sesión persiste |
+| PA-04 | Recuperación simulada con vigencia de 30 min y formulario para definir nueva contraseña |
+| PA-05 | Filtro por tipo de obstáculo en «Mis reportes» |
+| PA-06 | Mapa con zoom (botones, rueda, teclado), desplazamiento por arrastre y centrado en la ubicación del usuario |
+| PA-08 | Foto del reporte en el detalle (o aviso de «sin foto») y botón «Ya no existe» |
+| PA-09 | Orden «Más cercanos» (por defecto) con distancia aproximada en cada reporte |
+| PA-10 | Un marcador por cruce con contador; con 3 o más reportes se destaca y el contador baja si disminuyen |
+| PA-11 | «Confirmar vigencia» renueva la fecha de actualización y quita la marca de desactualizado |
+| PA-13 | Vehículo en rampa: bloqueo temporal, despeje estimado y aviso (simulado) a usuarios cercanos |
+| PA-17 | A 3 marcas el reporte se retira del mapa; el historial conserva quién y cuándo |
+| PA-18 | Denuncia con motivo; a 3 denuncias el reporte se oculta («En revisión») |
+| PA-20 / 21 | «Simular recorrido» muestra avisos con tipo y distancia (≤100 m obstáculos, ≤150 m cruces), una vez por cruce; se desactivan desde el perfil |
+| PA-22 / 24 / 26 | Rutas calculadas sobre el mapa esquemático: evitan obstáculos activos, muestran tiempo según el perfil, ofrecen 2–3 opciones elegibles y el perfil temporal no cambia el guardado |
+| PA-28 | Tamaños de letra en `rem`, por lo que 100 / 112 / 125 % escalan toda la interfaz |
+
+Nota: los votos de «resuelto» y las denuncias adicionales simulan a otros usuarios; con backend se validarían usuarios reales.
