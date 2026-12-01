@@ -131,7 +131,7 @@
             <h2>Planifica tu recorrido</h2>
             <div class="form-field"><label for="origin">Punto de partida</label><div class="input-row"><input id="origin" required placeholder="Ej. Parque Alameda"><button type="button" class="small-action" id="useLocation">◎ Ubicación actual</button></div></div>
             <div class="form-field"><label for="destination">Destino</label><input id="destination" required placeholder="Ej. Universidad"></div>
-            <div class="form-field"><label for="mobility">Perfil de movilidad</label><select id="mobility"><option>Silla de ruedas</option><option>Bastón</option><option>Coche de bebé</option><option>Sin preferencia</option></select><small id="mobilityHint">Se propone inicialmente el perfil guardado en Mi perfil. Cambiarlo aquí solo afecta este cálculo.</small></div>
+            <div class="form-field"><label for="mobility">Perfil de movilidad</label><select id="mobility"><option>Silla de ruedas</option><option>Bastón</option><option>Ciclistas y usuarios de scooter</option><option>Sin preferencia</option></select><small id="mobilityHint">Se propone inicialmente el perfil guardado en Mi perfil. Cambiarlo aquí solo afecta este cálculo.</small></div>
             <button class="primary-button full-button" type="submit">Buscar alternativas</button>
           </form>
           <div class="surface route-results" id="routeResults" aria-live="polite"><div class="empty-state"><span>⌁</span><h3>Tu recorrido comienza aquí</h3><p>Ingresa un origen (o usa tu ubicación actual) y un destino para calcular alternativas que evitan obstáculos activos.</p></div></div>
@@ -149,7 +149,7 @@
             <fieldset class="mobility-set" id="profileMobility"><legend>Perfil de movilidad (puedes elegir más de una condición)</legend>
               <label class="check-row"><input type="checkbox" name="mobility" value="Silla de ruedas"> Silla de ruedas</label>
               <label class="check-row"><input type="checkbox" name="mobility" value="Bastón"> Bastón</label>
-              <label class="check-row"><input type="checkbox" name="mobility" value="Coche de bebé"> Coche de bebé</label>
+              <label class="check-row"><input type="checkbox" name="mobility" value="Ciclistas y usuarios de scooter"> Ciclistas y usuarios de scooter</label>
               <label class="check-row"><input type="checkbox" name="mobility" value="Sin preferencia"> Sin preferencia</label>
             </fieldset>
             <label class="check-row"><input type="checkbox" id="proximityAlerts" checked> Recibir avisos demostrativos de proximidad</label>

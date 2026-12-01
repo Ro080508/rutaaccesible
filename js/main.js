@@ -832,7 +832,10 @@
       const old = ls.raw("ra_mobility");
       list = old ? [old] : [];
     }
-    return list;
+    // Migra el valor anterior de versiones previas al nombre actual del perfil
+    return list.map((v) =>
+      v === "Coche de bebé" ? "Ciclistas y usuarios de scooter" : v,
+    );
   }
   function syncRouteMobility() {
     const list = savedMobility(),
@@ -966,8 +969,8 @@
       stairs: "block",
       w: { "Vereda deteriorada": 2, "Piso irregular": 2 },
     },
-    "Coche de bebé": {
-      speed: 58,
+    "Ciclistas y usuarios de scooter": {
+      speed: 150,
       block: BLOCK_CATS,
       stairs: "block",
       w: { "Vereda deteriorada": 2, "Piso irregular": 2 },
